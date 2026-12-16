@@ -230,7 +230,7 @@ module JsonApiController
     # Returns the record for given ID
     # Get /products/IF-2005M
     # Would yield ID "IF-2005M" and the primary key on products has the key "slug", not "id"
-    record = model_class_with_includes.find_by "#{primary_key}": params[:id]
+    record = model_class_with_includes.find_by "#{primary_key}": params[:id] || @record_id
 
     # Return 404 if no record was found for ID
     return record_not_found if record.nil?
@@ -472,7 +472,7 @@ module JsonApiController
   # end
   #
   def allow_update
-    record = model_class.find params[:id]
+    record = model_class.find(params[:id] || @record_id)
 
     return record_not_found if record.nil?
     return forbidden_attribute if forbidden_attributes.any?
