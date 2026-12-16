@@ -109,16 +109,16 @@ Rails.application.routes.draw do
     # For authentication across Interflux
     namespace :auth do
       # Create a refresh token
-      post '/refresh_token', to: 'refresh_token#create'
+      post '/refresh-token', to: 'refresh_token#create'
+
+      # When user logs out, destroy the RefreshToken
+      delete '/refresh-token', to: 'refresh_token#destroy'
 
       # Create an access token with a refresh token
-      post '/access_token', to: 'access_token#create'
+      post '/access-token', to: 'access_token#create'
 
       # Fetch auth user with valid Authorization header
       get '/user', to: 'user#show'
-
-      # When user logs out, destroy the RefreshToken
-      delete '/refresh_token', to: 'refresh_token#destroy'
 
       # TODO: Email code to user
       # post '/email-code/create', to: 'email_code#create'
