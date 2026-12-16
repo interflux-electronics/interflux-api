@@ -203,10 +203,6 @@ module JsonApiController
   #   allow_show
   # end
   #
-  # def show
-  #   user_can_serve_one_by_id
-  # end
-  #
   # What are slugs?
   # Slugs are strings that act as unique identifiers, just like UUIDs do.
   # These are often parts of the URL that we send to the API and which map to
@@ -224,28 +220,6 @@ module JsonApiController
   # Which should return the same as the UUID:
   # GET api.foo.com/people/797e2b42-f8c8-5712-b6b0-486aeb1bcf94
   #
-  # def allow_show
-  #   return find_by_id if uuid? params[:id]
-  #
-  #   find_by_slug
-  # end
-
-  # def find_by_id
-  #   record = model_class.find_by id: params[:id]
-  #
-  #   serve_one record
-  # end
-
-  # def find_by_slug
-  #   record = model_class.find_by slug: params[:id]
-  #
-  #   serve_one record
-  # end
-
-  # def uuid?(string)
-  #   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match(string)
-  # end
-
   def allow_show
     # Return 403 if one of the include params is forbidden.
     return error_forbidden_includes if forbidden_includes.any?
@@ -543,7 +517,7 @@ module JsonApiController
 
   # AUTHENTICATION
 
-  # Optional hook which can be overriden to disallowe some, but not all users, from performing this action.
+  # Optional hook which can be overriden to disallow some, but not all users, from performing this action.
   def user_has_ability?(_action)
     true
   end
