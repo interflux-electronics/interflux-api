@@ -1,80 +1,65 @@
-# Inspired from:
-# https://medium.com/binar-academy/rails-api-jwt-authentication-a04503ea3248
-#
 module V1
   module Auth
     class UserController < ApplicationController
+      include CurrentUser
+
+      def index
+        forbidden
+      end
+
       def show
-        return no_cookie if cookie.nil?
-        return no_jwt if jwt.nil?
-        return no_user_id if user_id.nil?
+        # This end point returns the User record that matches the ID of authenticated @user.
+        @record_id = @user.id
 
-        record = User.find(user_id)
+        # The user does not need the "read_users" ability to retrieve their own User.
+        @user_is_able = true
 
-        return no_user if record.nil?
+        allow_show
+      end
 
-        # 1. decode_jwt(jwt)
-        # 2. verify the expiration
-        # 3. 401 if jwt expired (or refresh token??)
-        # 4. find user in database
-        # 5. 401 if user does not exist
-        # 6. return user data
+      def create
+        forbidden
+      end
 
-        # payload = {
-        #   id: user.id,
-        #   email: user.email,
-        #   abilities: user.abilities
-        # }
+      def update
+        # TODO: review
+        # @record_id = @user.id
+        # allow_update
 
-        payload = V1::Admin::UserSerializer.new(record).serializable_hash.to_json
+        forbidden
+      end
 
-        render status: 200, json: payload
+      def destroy
+        forbidden
       end
 
       private
 
-      def cookie
-        cookies.encrypted[:session]
+      def model_class
+        User
       end
 
-      def jwt
-        JsonWebToken.new(cookie).decode
+      def serializer_class
+        V1::Auth::UserSerializer
       end
 
-      def user_id
-        jwt[:sub]
+      def permitted_includes
+        %i[
+          person
+        ]
       end
 
-      def no_cookie
-        render_error(
-          401,
-          'no-cookie',
-          'No session cookie was received.'
-        )
+      def creatable_attributes
+        %i[
+          email
+          password
+        ]
       end
 
-      def no_jwt
-        render_error(
-          401,
-          'no-jwt',
-          'Session cookie was found, but cannot decode JWT.'
-        )
-      end
-
-      def no_user_id
-        render_error(
-          401,
-          'no-user-id',
-          'JWT decoded, but does not have user ID.'
-        )
-      end
-
-      def no_user
-        render_error(
-          401,
-          'no-user',
-          'User ID found in JWT, but cannot find user with that ID.'
-        )
+      def creatable_relationships
+        %i[
+          person
+        ]
       end
     end
   end
