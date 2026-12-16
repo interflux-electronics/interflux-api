@@ -102,7 +102,6 @@ Rails.application.routes.draw do
       resources :webinars
 
       # Non-CRUD requests
-      post '/auth-token', to: 'authentication#token'
       post '/create-upload-url', to: 'cdn_files#create_upload_url'
       post '/translate', to: 'translations#translate'
     end
