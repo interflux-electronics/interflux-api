@@ -292,7 +292,7 @@ DEPENDENCIES
   aws-sdk-s3
   bcrypt
   bullet
-  byebug
+  debug
   faraday
   faraday_curl
   jsonapi-serializer
