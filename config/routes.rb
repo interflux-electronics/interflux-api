@@ -92,7 +92,6 @@ Rails.application.routes.draw do
       resources :sessions
       resources :translations
       resources :use_images, path: '/use-images'
-      resources :users
       resources :uses
       resources :videos
       resources :visits
