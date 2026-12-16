@@ -3,18 +3,63 @@ module V1
     class UserController < ApplicationController
       include CurrentUser
 
-      # Returns the auth user data (if the request passes authentication)
+      def index
+        forbidden
+      end
+
       def show
-        render status: 200, json: {
-          user: @user.as_json(
-            only: %i[id email abilities],
-            include: {
-              person: {
-                only: %i[id first_name last_name]
-              }
-            }
-          )
-        }
+        # This end point returns the User record that matches the ID of authenticated @user.
+        @record_id = @user.id
+
+        # The user does not need the "read_users" ability to retrieve their own User.
+        @user_is_able = true
+
+        allow_show
+      end
+
+      def create
+        forbidden
+      end
+
+      def update
+        # TODO: review
+        # @record_id = @user.id
+        # allow_update
+
+        forbidden
+      end
+
+      def destroy
+        forbidden
+      end
+
+      private
+
+      def model_class
+        User
+      end
+
+      def serializer_class
+        V1::Auth::UserSerializer
+      end
+
+      def permitted_includes
+        %i[
+          person
+        ]
+      end
+
+      def creatable_attributes
+        %i[
+          email
+          password
+        ]
+      end
+
+      def creatable_relationships
+        %i[
+          person
+        ]
       end
     end
   end

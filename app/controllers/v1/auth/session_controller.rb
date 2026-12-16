@@ -25,10 +25,6 @@ module V1
 
       private
 
-      def login_params
-        params.permit(:email, :password)
-      end
-
       def refresh_params
         params.permit(:refresh_token)
       end

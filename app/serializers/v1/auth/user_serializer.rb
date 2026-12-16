@@ -1,5 +1,5 @@
 module V1
-  module Admin
+  module Auth
     class UserSerializer < ApplicationSerializer
       attributes :email,
                  :abilities

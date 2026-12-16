@@ -92,7 +92,6 @@ Rails.application.routes.draw do
       resources :sessions
       resources :translations
       resources :use_images, path: '/use-images'
-      resources :users
       resources :uses
       resources :videos
       resources :visits
@@ -103,22 +102,32 @@ Rails.application.routes.draw do
       resources :webinars
 
       # Non-CRUD requests
-      post '/auth-token', to: 'authentication#token'
       post '/create-upload-url', to: 'cdn_files#create_upload_url'
       post '/translate', to: 'translations#translate'
     end
 
     # For authentication across Interflux
     namespace :auth do
-      # One time passwords
-      post '/otp/create', to: 'one_time_password#create'
-      post '/otp/check', to: 'one_time_password#check'
+      # Verify email password combo
+      post '/password/check', to: 'password#check'
 
-      # For refreshing access tokens
-      post '/refresh', to: 'session#refresh'
+      # Email code to user
+      post '/email-code/create', to: 'email_code#create'
 
-      # Fetches auth user and orgs
+      # Verify email code
+      post '/email-code/check', to: 'email_code#check'
+
+      # TODO: Passkeys (most secure)
+      # post '/passkey/check', to: 'password#check'
+
+      # Fetch auth user
       get '/user', to: 'user#show'
+
+      # Update auth user
+      put '/user', to: 'user#update'
+
+      # Use refresh token to obtain access token
+      post '/refresh', to: 'session#refresh'
 
       # Log out
       post '/logout', to: 'session#destroy'
