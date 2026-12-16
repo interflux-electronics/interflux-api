@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: one_time_passwords
+# Table name: email_codes
 #
 #  id         :uuid             not null, primary key
 #  attempts   :integer          default(0), not null
@@ -12,13 +12,13 @@
 #
 # Indexes
 #
-#  index_one_time_passwords_on_user_id  (user_id)
+#  index_email_codes_on_user_id  (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (user_id => users.id)
 #
-class OneTimePassword < ApplicationRecord
+class EmailCode < ApplicationRecord
   belongs_to :user
 
   before_validation :generate_code, on: :create
@@ -35,6 +35,6 @@ class OneTimePassword < ApplicationRecord
   end
 
   def label
-    "[OneTimePassword] #{user.email} → ✨✨✨ #{code} ✨✨✨"
+    "[EmailCode] #{user.email} → ✨✨✨ #{code} ✨✨✨"
   end
 end

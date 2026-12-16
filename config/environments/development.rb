@@ -50,7 +50,7 @@ Rails.application.configure do
     config.cache_store = :null_store
   end
 
-  # Raise so OneTimePasswordController can rescue Postmark::Error.
+  # Raise so EmailCodeController can rescue Postmark::Error.
   # Mail swallows the error when this is false, before that rescue runs.
   config.action_mailer.raise_delivery_errors = true
 

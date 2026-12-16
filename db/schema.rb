@@ -234,6 +234,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
     t.index ["response_body"], name: "index_email_attempts_on_response_body", using: :gin
   end
 
+  create_table "email_codes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "code", limit: 6, null: false
+    t.integer "attempts", default: 0, null: false
+    t.boolean "suspended", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_email_codes_on_user_id"
+  end
+
   create_table "employees", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "company_id"
     t.uuid "person_id"
@@ -326,16 +336,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
     t.datetime "updated_at", precision: nil, null: false
     t.index ["country_id"], name: "index_leads_on_country_id"
     t.index ["ip_country_id"], name: "index_leads_on_ip_country_id"
-  end
-
-  create_table "one_time_passwords", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "user_id", null: false
-    t.string "code", limit: 6, null: false
-    t.integer "attempts", default: 0, null: false
-    t.boolean "suspended", default: false, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_one_time_passwords_on_user_id"
   end
 
   create_table "page_views", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -705,6 +705,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
     t.string "document_id"
   end
 
-  add_foreign_key "one_time_passwords", "users"
+  add_foreign_key "email_codes", "users"
   add_foreign_key "refresh_tokens", "users"
 end

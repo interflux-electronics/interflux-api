@@ -1,7 +1,7 @@
 module V1
   module Auth
-    class OneTimePasswordController < ApplicationController
-      # POST /api/v1/auth/otp/create
+    class EmailCodeController < ApplicationController
+      # POST /api/v1/auth/email-code/create
       # JSON { user: { email: "foo@bar.com" } }
       def create
         return head 401 if email.nil?
@@ -10,7 +10,7 @@ module V1
 
         return head 404 if user.nil?
 
-        otp = OneTimePassword.create!(user:)
+        otp = EmailCode.create!(user:)
 
         begin
           message = InterfluxMailer.otp(otp).deliver_now
@@ -27,13 +27,13 @@ module V1
         render status: 200, json: { otp: { id: otp.id } }
       end
 
-      # POST /api/v1/auth/otp/check
+      # POST /api/v1/auth/email-code/check
       # JSON { otp: { id: "UUID", code: "654321" } }
       def check
         return head 401 if id.nil?
         return head 401 if code.nil?
 
-        otp = OneTimePassword.find(id)
+        otp = EmailCode.find(id)
 
         otp.update!(attempts: otp.attempts + 1)
 

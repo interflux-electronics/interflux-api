@@ -1,6 +1,6 @@
-class CreateOneTimePasswords < ActiveRecord::Migration[7.1]
+class CreateEmailCodes < ActiveRecord::Migration[7.1]
   def change
-    create_table :one_time_passwords, id: :uuid do |t|
+    create_table :email_codes, id: :uuid do |t|
       t.references :user, type: :uuid, null: false, foreign_key: true
 
       t.string :code, limit: 6, null: false
