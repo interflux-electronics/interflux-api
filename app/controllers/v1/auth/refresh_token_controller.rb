@@ -1,7 +1,8 @@
 module V1
   module Auth
-    class PasswordController < ApplicationController
-      def check
+    class RefreshTokenController < ApplicationController
+      # Returns a refresh token if valid user email and password combo is provided (log in)
+      def create
         return head 401 if email.nil?
         return head 401 if password.nil?
 
@@ -20,18 +21,34 @@ module V1
         }
       end
 
+      # Destroys refresh token (log out)
+      def destroy
+        record = RefreshToken.find_by(token: refresh_token)
+        record.destroy
+
+        render status: :ok
+      end
+
       private
 
       def email
-        user_params[:email]
+        create_params[:email]
       end
 
       def password
-        user_params[:password]
+        create_params[:password]
       end
 
-      def user_params
+      def refresh_token
+        destroy_params[:refresh_token]
+      end
+
+      def create_params
         params.require(:user).permit(:email, :password)
+      end
+
+      def destroy_params
+        params.permit(:refresh_token)
       end
 
       # Generate, persist and return a refresh token
