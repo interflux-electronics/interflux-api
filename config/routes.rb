@@ -108,8 +108,29 @@ Rails.application.routes.draw do
 
     # For authentication across Interflux
     namespace :auth do
-      post '/token', to: 'token#create'
+      # Verify email password combo
+      post '/password/check', to: 'password#check'
+
+      # TODO: Email code to user
+      # post '/email-code/create', to: 'email_code#create'
+
+      # TODO: Verify email code
+      # post '/email-code/check', to: 'email_code#check'
+
+      # TODO: Passkeys (most secure)
+      # post '/passkey/check', to: 'password#check'
+
+      # Fetch auth user
       get '/user', to: 'user#show'
+
+      # TODO: Update auth user
+      # put '/user', to: 'user#update'
+
+      # Use refresh token to obtain access token
+      post '/refresh', to: 'session#refresh'
+
+      # Log out
+      post '/logout', to: 'session#destroy'
     end
   end
 
