@@ -67,14 +67,13 @@ bin/bundle install
 
 # Fire up local database
 
-bin/rails db:drop;
+bin/rails db:drop
 bin/rails db:create
 bin/rails db:migrate
 
-# Create backup of production database
-# Sync production database down to development
+# Sync dev database with prod
 
-scripts/backup.sh
+fp sync
 
 # Serve Rails
 
