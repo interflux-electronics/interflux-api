@@ -481,7 +481,7 @@ module JsonApiController
 
     if record.update!(attributes_and_relationships)
       json = serializer_class.new(record).serializable_hash.to_json
-      render status: 204, json: json
+      render status: 200, json: json
     else
       render status: 422, json: json_errors(record)
     end
