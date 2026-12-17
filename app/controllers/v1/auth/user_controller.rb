@@ -1,7 +1,7 @@
 module V1
   module Auth
     class UserController < ApplicationController
-      include CurrentUser
+      include AuthUser
 
       def index
         forbidden

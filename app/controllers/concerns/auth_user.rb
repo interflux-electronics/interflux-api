@@ -1,4 +1,4 @@
-module CurrentUser
+module AuthUser
   extend ActiveSupport::Concern
 
   included do
