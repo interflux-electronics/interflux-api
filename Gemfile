@@ -53,7 +53,7 @@ gem 'listen', groups: %i[development]
 
 # For Ruby syntax formatting
 gem 'rubocop', groups: %i[development], require: false
-gem 'rubocop-rails', groups: %i[development]
+gem 'rubocop-rails', groups: %i[development], require: false
 
 # For testing (out-of-the-box with Rails 5)
 gem 'minitest', '~> 5.0', groups: %i[test]
