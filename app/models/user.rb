@@ -19,7 +19,8 @@ class User < ApplicationRecord
 
   belongs_to :person, optional: true
 
-  has_many :refresh_tokens, dependent: :destroy
+  has_many :auth_sessions, dependent: :destroy
+  has_many :refresh_tokens, through: :auth_sessions
 
   validates :email, presence: true, uniqueness: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
