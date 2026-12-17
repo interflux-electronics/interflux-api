@@ -60,3 +60,10 @@ gem 'minitest', '~> 5.0', groups: %i[test]
 
 # For annotating models and fixtures with schema info.
 gem 'annotate', groups: %i[development]
+
+# HACK: RuboCop bumps the json gem from 2.9.1 to 3.3.1.
+# Rails 7.1.6 can't work with that version.
+# Calling `{a: 1}.to_json` raises `unknown keyword: quirks_mode`.
+# Solution: we pin the version
+# TODO: remove once Rails is compatible with 3.3.1
+gem 'json', '~> 2.9'
