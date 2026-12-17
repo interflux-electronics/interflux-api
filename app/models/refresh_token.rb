@@ -2,39 +2,40 @@
 #
 # Table name: refresh_tokens
 #
-#  id         :uuid             not null, primary key
-#  expires_at :datetime         not null
-#  token      :string           not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  user_id    :uuid             not null
+#  id              :uuid             not null, primary key
+#  expires_at      :datetime         not null
+#  token_digest    :string           not null
+#  used_at         :datetime
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  auth_session_id :uuid             not null
 #
 # Indexes
 #
-#  index_refresh_tokens_on_token    (token) UNIQUE
-#  index_refresh_tokens_on_user_id  (user_id)
+#  index_refresh_tokens_on_auth_session_id  (auth_session_id)
+#  index_refresh_tokens_on_token_digest     (token_digest) UNIQUE
 #
 # Foreign Keys
 #
-#  fk_rails_...  (user_id => users.id)
+#  fk_rails_...  (auth_session_id => auth_sessions.id)
 #
 class RefreshToken < ApplicationRecord
-  belongs_to :user
-  validates :token, :expires_at, presence: true
+  belongs_to :auth_session
+  validates :token_digest, :expires_at, presence: true
 
-  def valid_token?
-    !expired?
+  def self.digest(token)
+    Digest::SHA256.hexdigest(token)
+  end
+
+  def self.find_by_token(token)
+    find_by(token_digest: digest(token))
   end
 
   def expired?
     expires_at < Time.current
   end
 
-  # Dev only
-
-  def label
-    return "[RefreshToken] ID=#{id} JWT=#{token}" unless Rails.env.production?
-
-    '[RefreshToken] ID=XXX JWT=XXX' if Rails.env.production?
+  def used?
+    used_at.present?
   end
 end
