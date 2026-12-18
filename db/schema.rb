@@ -245,6 +245,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_111938) do
     t.index ["response_body"], name: "index_email_attempts_on_response_body", using: :gin
   end
 
+  create_table "email_codes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "code", limit: 6, null: false
+    t.integer "attempts", default: 0, null: false
+    t.boolean "suspended", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_email_codes_on_user_id"
+  end
+
   create_table "employees", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "company_id"
     t.uuid "person_id"

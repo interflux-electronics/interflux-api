@@ -119,8 +119,7 @@ Rails.application.routes.draw do
       # delete '/sessions/all', to: 'sessions#destroy_all'
       # delete '/sessions/:id', to: 'sessions#destroy_one'
 
-      # TODO: Send an email code
-      # post '/email-codes', to: 'email_codes#create'
+      post '/email-codes', to: 'email_codes#create'
 
       # TODO: Passkey registration for a logged-in user
       # post '/passkeys',           to: 'passkeys#create'
