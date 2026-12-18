@@ -1,6 +1,6 @@
 # The purpose of this controller concern is to inject authentication logic into controllers.
 # To prevent endpoints from being used except by logged in users with the right abilities, add this:
-# before_action :authorise_user, :authorise_ability
+# before_action :authorise_user!, :authorise_ability!
 #
 module AuthConcern
   extend ActiveSupport::Concern
@@ -34,7 +34,7 @@ module AuthConcern
 
   # Verifies the access token (JWT) and loads the user through its AuthSession,
   # so a logged-out (revoked) session loses access immediately.
-  def authorise_user
+  def authorise_user!
     # Mobile apps send the JWT via Authorization headers
     # Web apps send the JWT via HTTP-only cookies
     access_token = request.authorization || cookies[:access_token]
@@ -59,7 +59,7 @@ module AuthConcern
     raise AuthError.new(401, 'session-revoked')
   end
 
-  def authorise_ability
+  def authorise_ability!
     return unless respond_to?(:model_class, true) && model_class.present?
 
     @user_is_able = @user.can?(implied_ability)

@@ -8,8 +8,8 @@ module V1
       end
 
       def show
-        authorise_user
-        authorise_ability
+        authorise_user!
+        authorise_ability!
 
         # This end point returns the User record that matches the ID of authenticated @user.
         @record_id = @session.user.id

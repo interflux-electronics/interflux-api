@@ -59,7 +59,7 @@ module V1
 
       # DELETE /v1/auth/sessions/current
       def destroy_current
-        authorise_user
+        authorise_user!
         @session.revoke!
         head :no_content
       end
