@@ -50,7 +50,6 @@ module AuthConcern
       verify_aud: true
     )[0]
     @session = AuthSession.active.eager_load(:user).find(decoded['sid'])
-    @user = @session.user
   rescue JWT::ExpiredSignature
     raise AuthError.new(401, 'access-token-expired')
   rescue JWT::DecodeError
@@ -62,7 +61,7 @@ module AuthConcern
   def authorise_ability!
     return unless respond_to?(:model_class, true) && model_class.present?
 
-    @user_is_able = @user.can?(implied_ability)
+    @user_is_able = @session.user.can?(implied_ability)
   rescue StandardError => e
     raise AuthError.new(403, 'ability-error', e.message)
   end
@@ -72,7 +71,7 @@ module AuthConcern
   def user_has_ability?(action)
     resource = model_class.name.underscore.pluralize
 
-    @user_is_able || @user.can?("#{action}_#{resource}")
+    @user_is_able || @session.user.can?("#{action}_#{resource}")
   end
 
   # Same JSON:API error shape as JsonApiController#render_error
