@@ -106,31 +106,35 @@ Rails.application.routes.draw do
       post '/translate', to: 'translations#translate'
     end
 
-    # For authentication across Interflux
+    # For authentication across
     namespace :auth do
-      # Create a refresh token
-      post '/refresh-token', to: 'refresh_token#create'
+      # Create a session
+      post '/sessions', to: 'sessions#create'
 
-      # When user logs out, destroy the RefreshToken
-      delete '/refresh-token', to: 'refresh_token#destroy'
+      # Refresh a session (get new AT and RT)
+      post '/sessions/refresh', to: 'sessions#refresh'
 
-      # Create an access token with a refresh token
-      post '/access-token', to: 'access_token#create'
+      # Revoke sessions (log out)
+      delete '/sessions/current', to: 'sessions#destroy_current'
+      # delete '/sessions/all', to: 'sessions#destroy_all'
+      # delete '/sessions/:id', to: 'sessions#destroy_one'
 
-      # Fetch auth user with valid Authorization header
+      # TODO: Send an email code
+      # post '/email-codes', to: 'email_codes#create'
+
+      # TODO: Passkey registration for a logged-in user
+      # post '/passkeys',           to: 'passkeys#create'
+      # post '/passkeys/setup/challenge', to: 'passkeys#setup_challenge'
+      # post '/passkeys/login/challenge', to: 'passkeys#login_challenge'
+
+      # Retrieve the auth user with (tests the Authorization header)
       get '/user', to: 'user#show'
 
-      # TODO: Email code to user
-      # post '/email-code/create', to: 'email_code#create'
+      # TODO: Delete user
+      # delete '/user', to: 'user#destroy'
 
-      # TODO: Verify email code
-      # post '/email-code/check', to: 'email_code#check'
-
-      # TODO: Passkeys (most secure)
-      # post '/passkey/check', to: 'password#check'
-
-      # TODO: Update auth user
-      # put '/user', to: 'user#update'
+      # TODO: Retrieve all sessions (see logged in devices and locations)
+      # get '/sessions', to: 'sessions#index'
     end
   end
 

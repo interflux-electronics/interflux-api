@@ -5,7 +5,7 @@
 #  id              :uuid             not null, primary key
 #  expires_at      :datetime         not null
 #  token_digest    :string           not null
-#  used_at         :datetime
+#  rotated_at      :datetime
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #  auth_session_id :uuid             not null
@@ -35,7 +35,7 @@ class RefreshToken < ApplicationRecord
     expires_at < Time.current
   end
 
-  def used?
-    used_at.present?
+  def rotated?
+    rotated_at.present?
   end
 end

@@ -12,7 +12,7 @@ module V1
         authorise_ability
 
         # This end point returns the User record that matches the ID of authenticated @user.
-        @record_id = @user.id
+        @record_id = @session.user.id
 
         # The user does not need the "read_users" ability to retrieve their own User.
         @user_is_able = true
@@ -26,7 +26,7 @@ module V1
 
       def update
         # TODO: review
-        # @record_id = @user.id
+        # @record_id = @session.user.id
         # allow_update
 
         forbidden
