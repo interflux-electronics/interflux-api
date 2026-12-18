@@ -1,13 +1,16 @@
 module V1
   module Auth
     class UserController < ApplicationController
-      include AuthUser
+      include AuthConcern
 
       def index
         forbidden
       end
 
       def show
+        authorise_user
+        authorise_ability
+
         # This end point returns the User record that matches the ID of authenticated @user.
         @record_id = @user.id
 
