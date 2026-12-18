@@ -230,7 +230,7 @@ module JsonApiController
     # Returns the record for given ID
     # Get /products/IF-2005M
     # Would yield ID "IF-2005M" and the primary key on products has the key "slug", not "id"
-    record = model_class_with_includes.find_by "#{primary_key}": params[:id]
+    record = model_class_with_includes.find_by "#{primary_key}": params[:id] || @record_id
 
     # Return 404 if no record was found for ID
     return record_not_found if record.nil?
@@ -472,7 +472,7 @@ module JsonApiController
   # end
   #
   def allow_update
-    record = model_class.find params[:id]
+    record = model_class.find(params[:id] || @record_id)
 
     return record_not_found if record.nil?
     return forbidden_attribute if forbidden_attributes.any?
@@ -481,7 +481,7 @@ module JsonApiController
 
     if record.update!(attributes_and_relationships)
       json = serializer_class.new(record).serializable_hash.to_json
-      render status: 204, json: json
+      render status: 200, json: json
     else
       render status: 422, json: json_errors(record)
     end
@@ -611,16 +611,17 @@ module JsonApiController
   # Wraps a single error in JSON API format
   # http://jsonapi.org/format/#errors
   # Example: render_error(422, 'not-found', 'No product with this ID was found.')
-  def render_error(status, code, detail, meta = nil)
+  def render_error(status, code, detail = nil, meta = nil)
     json = {
-      errors: [{
-        status: status.to_s,
-        code: code,
-        detail: detail
-      }]
+      errors: [
+        {
+          status: status.to_s,
+          code:,
+          detail:,
+          meta:
+        }.compact
+      ]
     }
-
-    json['errors']['meta'] = meta unless meta.nil?
 
     render status: status, json: json
   end

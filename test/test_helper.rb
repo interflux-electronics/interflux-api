@@ -9,14 +9,15 @@ module ActiveSupport
 
     # Generate a valid JWT token for an admin user
     def admin_auth_token
-      JsonWebToken.encode(user_id: users('admin').id)
+      # payload = { user_id: user.id, exp: 1.hour.from_now.to_i }
+      # JWT.encode(payload, Rails.application.secret_key_base)
     end
 
     # Return the HTTP headers a logged in admin would be sending
     def admin_header
       {
-        'Authorization': admin_auth_token,
-        'Content-Type': "application/vnd.api+json"
+        Authorization: admin_auth_token,
+        'Content-Type': 'application/vnd.api+json'
       }
     end
 

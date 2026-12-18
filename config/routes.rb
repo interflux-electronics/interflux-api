@@ -92,7 +92,6 @@ Rails.application.routes.draw do
       resources :sessions
       resources :translations
       resources :use_images, path: '/use-images'
-      resources :users
       resources :uses
       resources :videos
       resources :visits
@@ -103,15 +102,39 @@ Rails.application.routes.draw do
       resources :webinars
 
       # Non-CRUD requests
-      post '/auth-token', to: 'authentication#token'
       post '/create-upload-url', to: 'cdn_files#create_upload_url'
       post '/translate', to: 'translations#translate'
     end
 
-    # For authentication across Interflux
+    # For authentication across
     namespace :auth do
-      post '/token', to: 'token#create'
+      # Create a session
+      post '/sessions', to: 'sessions#create'
+
+      # Refresh a session (get new AT and RT)
+      post '/sessions/refresh', to: 'sessions#refresh'
+
+      # Revoke sessions (log out)
+      delete '/sessions/current', to: 'sessions#destroy_current'
+      # delete '/sessions/all', to: 'sessions#destroy_all'
+      # delete '/sessions/:id', to: 'sessions#destroy_one'
+
+      # TODO: Send an email code
+      # post '/email-codes', to: 'email_codes#create'
+
+      # TODO: Passkey registration for a logged-in user
+      # post '/passkeys',           to: 'passkeys#create'
+      # post '/passkeys/setup/challenge', to: 'passkeys#setup_challenge'
+      # post '/passkeys/login/challenge', to: 'passkeys#login_challenge'
+
+      # Retrieve the auth user with (tests the Authorization header)
       get '/user', to: 'user#show'
+
+      # TODO: Delete user
+      # delete '/user', to: 'user#destroy'
+
+      # TODO: Retrieve all sessions (see logged in devices and locations)
+      # get '/sessions', to: 'sessions#index'
     end
   end
 
