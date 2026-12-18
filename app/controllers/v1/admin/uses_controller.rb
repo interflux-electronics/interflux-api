@@ -43,6 +43,7 @@ module V1
           use_images
           products
           products.image
+          products.main_family
           product_uses
         ]
       end
