@@ -1,7 +1,5 @@
 # The purpose of this controller concern is to inject authentication logic into controllers.
-#
 # To prevent endpoints from being used except by logged in users with the right abilities, add this:
-#
 # before_action :authorise_user, :authorise_ability
 #
 module AuthConcern
