@@ -1,8 +1,7 @@
-# Inspired from:
-# https://medium.com/binar-academy/rails-api-jwt-authentication-a04503ea3248
-#
 module V1
   class AdminController < ApplicationController
-    include CurrentUser
+    include AuthConcern
+
+    before_action :authenticate_request!, :authorise_ability!
   end
 end

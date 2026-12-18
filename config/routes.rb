@@ -106,31 +106,34 @@ Rails.application.routes.draw do
       post '/translate', to: 'translations#translate'
     end
 
-    # For authentication across Interflux
+    # For authentication across
     namespace :auth do
-      # Verify email password combo
-      post '/password/check', to: 'password#check'
+      # Create a session
+      post '/sessions', to: 'sessions#create'
 
-      # Email code to user
-      post '/email-code/create', to: 'email_code#create'
+      # Refresh a session (get new AT and RT)
+      post '/sessions/refresh', to: 'sessions#refresh'
 
-      # Verify email code
-      post '/email-code/check', to: 'email_code#check'
+      # Revoke sessions (log out)
+      delete '/sessions/current', to: 'sessions#destroy_current'
+      # delete '/sessions/all', to: 'sessions#destroy_all'
+      # delete '/sessions/:id', to: 'sessions#destroy_one'
 
-      # TODO: Passkeys (most secure)
-      # post '/passkey/check', to: 'password#check'
+      post '/email-codes', to: 'email_codes#create'
 
-      # Fetch auth user
+      # TODO: Passkey registration for a logged-in user
+      # post '/passkeys',           to: 'passkeys#create'
+      # post '/passkeys/setup/challenge', to: 'passkeys#setup_challenge'
+      # post '/passkeys/login/challenge', to: 'passkeys#login_challenge'
+
+      # Retrieve the auth user with (tests the Authorization header)
       get '/user', to: 'user#show'
 
-      # Update auth user
-      put '/user', to: 'user#update'
+      # TODO: Delete user
+      # delete '/user', to: 'user#destroy'
 
-      # Use refresh token to obtain access token
-      post '/refresh', to: 'session#refresh'
-
-      # Log out
-      post '/logout', to: 'session#destroy'
+      # TODO: Retrieve all sessions (see logged in devices and locations)
+      # get '/sessions', to: 'sessions#index'
     end
   end
 

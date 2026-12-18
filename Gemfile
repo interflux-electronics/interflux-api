@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
 # Which version of Ruby to use (keep in sync with .ruby-version)
-ruby '3.2.2'
+ruby '3.4.13'
 
 # Ruby on Rails framework
 gem 'rails', '7.1.6'
@@ -53,7 +53,7 @@ gem 'listen', groups: %i[development]
 
 # For Ruby syntax formatting
 gem 'rubocop', groups: %i[development], require: false
-gem 'rubocop-rails', groups: %i[development]
+gem 'rubocop-rails', groups: %i[development], require: false
 
 # For testing (out-of-the-box with Rails 5)
 gem 'minitest', '~> 5.0', groups: %i[test]
@@ -64,9 +64,9 @@ gem 'annotate', groups: %i[development]
 # For sending emails via Postmark
 gem 'postmark-rails'
 
-# HACK
-# The locked gem is json 3.1.0, pulled in by RuboCop (json >= 2.3 in Gemfile.lock). That version
-# dropped quirks_mode, so the call raises ArgumentError: unknown keyword: quirks_mode. The parameter
-# parser catches every exception and re-raises the generic ParseError
-# TODO: remove after upgrading to a Rails release that is compatible with json 3.
-gem 'json', '< 3'
+# HACK: RuboCop bumps the json gem from 2.9.1 to 3.3.1.
+# Rails 7.1.6 can't work with that version.
+# Calling `{a: 1}.to_json` raises `unknown keyword: quirks_mode`.
+# Solution: we pin the version
+# TODO: remove once Rails is compatible with 3.3.1
+gem 'json', '~> 2.9'

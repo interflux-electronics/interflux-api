@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:11
+        image: postgres:17
         ports: ["5432:5432"]
         env:
           POSTGRES_DB: interflux_test
@@ -26,8 +26,9 @@ jobs:
       RAILS_ENV: test
       PGHOST: localhost
       PGUSER: postgres
+      RAILS_MASTER_KEY: ${{ secrets.RAILS_TEST_KEY }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true

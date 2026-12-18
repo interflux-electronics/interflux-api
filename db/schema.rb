@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_13_111938) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -44,6 +44,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
     t.uuid "article_category_id"
     t.index ["slug"], name: "index_articles_on_slug", unique: true
     t.index ["title"], name: "index_articles_on_title", unique: true
+  end
+
+  create_table "auth_sessions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "user_agent"
+    t.inet "ip"
+    t.datetime "last_used_at"
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_auth_sessions_on_user_id"
   end
 
   create_table "cdn_files", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -520,13 +531,14 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
   end
 
   create_table "refresh_tokens", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "user_id", null: false
-    t.string "token", null: false
+    t.uuid "auth_session_id", null: false
+    t.string "token_digest", null: false
     t.datetime "expires_at", null: false
+    t.datetime "rotated_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["token"], name: "index_refresh_tokens_on_token", unique: true
-    t.index ["user_id"], name: "index_refresh_tokens_on_user_id"
+    t.index ["auth_session_id"], name: "index_refresh_tokens_on_auth_session_id"
+    t.index ["token_digest"], name: "index_refresh_tokens_on_token_digest", unique: true
   end
 
   create_table "server_side_renders", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -705,6 +717,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_13_112013) do
     t.string "document_id"
   end
 
-  add_foreign_key "email_codes", "users"
-  add_foreign_key "refresh_tokens", "users"
+  add_foreign_key "auth_sessions", "users"
+  add_foreign_key "refresh_tokens", "auth_sessions"
 end
