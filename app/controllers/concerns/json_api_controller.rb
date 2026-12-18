@@ -611,16 +611,17 @@ module JsonApiController
   # Wraps a single error in JSON API format
   # http://jsonapi.org/format/#errors
   # Example: render_error(422, 'not-found', 'No product with this ID was found.')
-  def render_error(status, code, detail, meta = nil)
+  def render_error(status, code, detail = nil, meta = nil)
     json = {
-      errors: [{
-        status: status.to_s,
-        code: code,
-        detail: detail
-      }]
+      errors: [
+        {
+          status: status.to_s,
+          code:,
+          detail:,
+          meta:
+        }.compact
+      ]
     }
-
-    json['errors']['meta'] = meta unless meta.nil?
 
     render status: status, json: json
   end
