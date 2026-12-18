@@ -60,9 +60,7 @@ module V1
       # DELETE /v1/auth/sessions/current
       def destroy_current
         authorise_user
-
         @session.revoke!
-
         head :no_content
       end
 
@@ -141,10 +139,6 @@ module V1
           AuthConcern.jwt_secret,
           AuthConcern::JWT_ALGORITHM
         )
-      end
-
-      def not_implemented
-        render_error(501, 'not-implemented', 'This login method is not available yet.')
       end
     end
   end
