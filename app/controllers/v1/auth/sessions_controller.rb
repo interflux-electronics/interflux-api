@@ -18,7 +18,7 @@ module V1
 
       # POST /v1/auth/sessions/refresh
       def refresh
-        record = RefreshToken.find_by(token_digest: RefreshToken.digest(params[:refresh_token].to_s))
+        record = RefreshToken.find_by_token(params[:refresh_token].to_s)
 
         return render_error(401, 'invalid-refresh-token') if record.nil?
 
