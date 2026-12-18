@@ -7,7 +7,7 @@ module AuthConcern
 
   JWT_ALGORITHM = 'HS256'.freeze
   JWT_ISSUER = 'api.interflux.com'.freeze
-  JWT_AUDIENCE = 'interflux-admin'.freeze
+  JWT_AUDIENCE = 'interflux-users'.freeze
 
   class AuthError < StandardError
     attr_reader :status, :code, :detail
