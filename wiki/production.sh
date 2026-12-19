@@ -68,3 +68,18 @@ bin/rails user:password email=foo@bar email=12345
 
 # Delete user
 bin/rails user:delete email=foo@bar
+
+# ---------
+
+# JOBS
+
+# Currently Rails does not yet have a queueing system for jobs.
+# Recurring jobs are at present run by crontab.
+
+# First run the job manually to verify it works.
+sudo -u bot bash -lc 'cd /var/www/api.interflux.com && RAILS_ENV=production /home/bot/.rbenv/shims/bundle exec rails auth:cleanup'
+
+# Then schedule the routine
+sudo crontab -u bot -e
+0 3 * * 0 cd /var/www/api.interflux.com && RAILS_ENV=production /home/bot/.rbenv/shims/bundle exec rails auth:cleanup >> /var/log/api.interflux.com/auth-cleanup.log 2>&1
+sudo crontab -u bot -l
